@@ -1,0 +1,70 @@
+@startuml rentalofacil
+
+class RentaloFacil {
+    
+    + Cliente : AgregarCliente()
+    + Vehiculo : AgregarVehiculo()
+    + registrar (registrar)Vehiculo
+}
+
+class Cliente {
+-Nombre nombre
+-Numerodetelefono numerodetelefono
++PuedeAlquilar() 
+}
+class Marca
+class Vehiculo{
+-Placa placa
+-Marca marca
+-Modelo modelo
++ Preciopordia 
++EstaDisponible 
+}
+class Precio
+class Modelo
+
+class Moto{
+-Cilindraje cilindraje
+-Motor motor
+}
+
+class Auto{
+-Cilindraje cilindraje
+-Motor  motor
+}
+
+class Motor {
+-Cilindraje cilindraje
+}
+
+class Camion{
+-Capacidadpeso capacidadpeso
+}
+
+ class Alquiler {
+    - codigo
+    - fechaInicio 
+    - fechaFin 
+    - costoTotal 
+    - estado  [activo, finalizado]
+    + calcularCostoTotal() 
+    + finalizarAlquiler() 
+}
+
+Placa --> Dato
+Modelo --> Dato
+Camion --> Vehiculo
+Moto --> Vehiculo
+
+ Vehiculo *-- Marca 
+ Vehiculo *-- Modelo
+ Vehiculo *-- Motor 
+ Vehiculo *-- Precio 
+ Motor *-- Vehiculo
+
+RentaloFacil "1" o-- "" Vehiculo 
+RentaloFacil "1" o-- "" Cliente 
+Cliente "1" o-- "0...3" Alquiler 
+Alquiler "1" o-- "1..*" Vehiculo 
+
+@enduml
